@@ -1,11 +1,13 @@
 import { ArrowRight, ExternalLink } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import type { Project } from "@/data/portfolio";
 import { GithubIcon } from "./social-icons";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="rounded-lg border border-border bg-surface p-6 transition-colors duration-150 hover:border-accent sm:p-8">
+    <article className="group rounded-lg border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted">
           {project.category}
@@ -15,7 +17,22 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.publication}
           </span>
         ) : null}
+        {!project.publication && project.badge ? (
+          <span className="rounded-full border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted">
+            {project.badge}
+          </span>
+        ) : null}
       </div>
+
+      {project.image ? (
+        <Image
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          width={1200}
+          height={675}
+          className="mt-5 aspect-video w-full rounded-md border border-border object-cover object-top"
+        />
+      ) : null}
 
       <h3 className="mt-4 text-xl font-semibold tracking-tight text-foreground">
         {project.title}
@@ -35,13 +52,14 @@ export function ProjectCard({ project }: { project: Project }) {
       </ul>
 
       <ul
-        className="mt-4 flex flex-wrap gap-x-3 gap-y-1"
+        className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted"
         aria-label="Tech stack"
       >
-        {project.stack.map((tech) => (
-          <li key={tech} className="font-mono text-xs text-muted">
-            {tech}
-          </li>
+        {project.stack.map((tech, index) => (
+          <Fragment key={tech}>
+            {index > 0 ? <li aria-hidden="true">·</li> : null}
+            <li>{tech}</li>
+          </Fragment>
         ))}
       </ul>
 
@@ -79,7 +97,12 @@ export function ProjectCard({ project }: { project: Project }) {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity duration-150 hover:opacity-80"
         >
           Read case study
-          <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+          <ArrowRight
+            size={14}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     </article>

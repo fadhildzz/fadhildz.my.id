@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Check, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
@@ -67,7 +68,7 @@ export default async function ProjectPage({
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto w-full max-w-4xl px-6">
+      <main className="mx-auto w-full max-w-5xl px-6">
         <article className="py-12 sm:py-16">
           <Link
             href="/#projects"
@@ -100,6 +101,16 @@ export default async function ProjectPage({
           <p className="mt-6 max-w-2xl leading-relaxed text-muted">
             {project.summary}
           </p>
+
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              width={1200}
+              height={675}
+              className="mt-10 aspect-video w-full rounded-lg border border-border object-cover object-top"
+            />
+          ) : null}
 
           {(project.liveUrl || project.repoUrl) && (
             <div className="mt-8 flex flex-wrap gap-3">

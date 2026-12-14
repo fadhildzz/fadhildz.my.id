@@ -19,8 +19,17 @@ export interface HeroContent {
   eyebrow: string;
   headline: string;
   subheadline: string;
+  statusLine: string;
   primaryCta: CtaLink;
   secondaryCta: CtaLink;
+}
+
+export interface ProofHighlight {
+  index: string;
+  label: string;
+  title: string;
+  summary: string;
+  slug: string;
 }
 
 export interface Project {
@@ -34,6 +43,8 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   publication?: string;
+  badge?: string;
+  image?: string;
   sourceNote?: string;
   problem: string;
   architecture: string[];
@@ -52,6 +63,22 @@ export interface ExperienceItem {
   organization: string;
   period?: string;
   description: string;
+}
+
+export interface ExperienceGroup {
+  title: string;
+  items: ExperienceItem[];
+}
+
+export interface FocusArea {
+  title: string;
+  description: string;
+}
+
+export interface FocusContent {
+  heading: string;
+  philosophy: string;
+  areas: FocusArea[];
 }
 
 export interface SkillCategory {
@@ -84,11 +111,13 @@ export const hero: HeroContent = {
     "Building rigorous machine learning systems and production web applications.",
   subheadline:
     "Graduate researcher in Electrical Engineering at Telkom University. I bridge leakage-free ML/NLP modeling with fast, maintainable Next.js and FastAPI applications.",
+  statusLine: "Based in Indonesia · Open to roles",
   primaryCta: { label: "View Selected Work", href: "#projects" },
   secondaryCta: { label: "Download CV", href: "/cv.pdf" },
 };
 
 export const navigation: NavLink[] = [
+  { label: "Focus", href: "#focus" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
@@ -114,6 +143,7 @@ export const flagshipProjects: Project[] = [
     ],
     liveUrl: "https://sleepai.vercel.app",
     repoUrl: "https://github.com/fadhildzz/sleepai",
+    badge: "Live · 2026",
     problem:
       "The original data science capstone had to be rebuilt as a serverless ML web application with a leakage-free Soft Voting Ensemble and a zero-pandas NumPy runtime.",
     architecture: [
@@ -177,6 +207,7 @@ export const flagshipProjects: Project[] = [
       "Tailwind CSS",
     ],
     liveUrl: "https://tkmedinacianjur.sch.id",
+    badge: "Production · Live",
     sourceNote: "Private repository — production case study",
     problem:
       "TK Medina needed a live school portal with online student admission (PPDB), a media gallery, and a role-based admin CMS.",
@@ -195,6 +226,30 @@ export const flagshipProjects: Project[] = [
       "Custom HMAC-signed HTTP-only cookie authentication with ADMIN and TEACHER roles, CSV export, and tag-based cache revalidation.",
       "End-to-end image optimization pipeline combining client-side WebP compression and Cloudinary server transformations.",
     ],
+  },
+];
+
+export const proofHighlights: ProofHighlight[] = [
+  {
+    index: "01",
+    label: "Research",
+    title: "IEEE 2026 BTS-I2C",
+    summary: "83.10% Acc · 95.57% Hit@3",
+    slug: "nlp-resume-classification",
+  },
+  {
+    index: "02",
+    label: "Live AI",
+    title: "SleepAI",
+    summary: "Next.js + FastAPI · 0.9109 AUC",
+    slug: "sleepai",
+  },
+  {
+    index: "03",
+    label: "Production",
+    title: "TK Medina",
+    summary: "Next.js + Prisma · Live Portal",
+    slug: "tk-medina",
   },
 ];
 
@@ -219,38 +274,71 @@ export const archiveRepos: ArchiveRepo[] = [
   },
 ];
 
-export const experience: ExperienceItem[] = [
+export const experienceGroups: ExperienceGroup[] = [
   {
-    title: "M.Eng. in Electrical Engineering",
-    organization: "Telkom University",
-    period: "Ongoing",
-    description:
-      "Focus: Applied NLP, Resume Classification & Recommendation Systems.",
+    title: "Experience",
+    items: [
+      {
+        title: "Independent Full-Stack Developer",
+        organization: "TK Medina (tkmedinacianjur.sch.id)",
+        description:
+          "Designed, built, and deployed production school web platform and PPDB system.",
+      },
+      {
+        title: "Full-Stack Web Developer Intern (Kerja Praktek)",
+        organization: "PT Jahida Hijrah Thoyyibah",
+        description: "Developed an internal full-stack web application.",
+      },
+      {
+        title: "Practicum Assistant & Laboratory Inventory Staff",
+        organization: "SEA Laboratory, Telkom University",
+        description:
+          "Assisted undergraduate lab sessions and managed laboratory hardware inventory.",
+      },
+    ],
   },
   {
-    title: "Independent Full-Stack Developer",
-    organization: "TK Medina (tkmedinacianjur.sch.id)",
-    description:
-      "Designed, built, and deployed production school web platform and PPDB system.",
-  },
-  {
-    title: "Full-Stack Web Developer Intern (Kerja Praktek)",
-    organization: "PT Jahida Hijrah Thoyyibah",
-    description: "Developed an internal full-stack web application.",
-  },
-  {
-    title: "Practicum Assistant & Laboratory Inventory Staff",
-    organization: "SEA Laboratory, Telkom University",
-    description:
-      "Assisted undergraduate lab sessions and managed laboratory hardware inventory.",
-  },
-  {
-    title: "B.Eng. in Computer Engineering",
-    organization: "Telkom University",
-    description:
-      "Graduated with focus on Machine Learning, Robotics, and Software Systems.",
+    title: "Education",
+    items: [
+      {
+        title: "M.Eng. in Electrical Engineering",
+        organization: "Telkom University",
+        period: "Ongoing",
+        description:
+          "Focus: Applied NLP, Resume Classification & Recommendation Systems.",
+      },
+      {
+        title: "B.Eng. in Computer Engineering",
+        organization: "Telkom University",
+        description:
+          "Graduated with focus on Machine Learning, Robotics, and Software Systems.",
+      },
+    ],
   },
 ];
+
+export const focus: FocusContent = {
+  heading: "Engineering Focus",
+  philosophy:
+    "I bridge leakage-free ML/NLP research with fast, maintainable full-stack delivery. Every model is held to strict cross-validation and fairness audits, and every product ships as a typed, production-grade web application.",
+  areas: [
+    {
+      title: "Applied ML & NLP",
+      description:
+        "Leakage-free cross-validation, hybrid TF-IDF + transformer modeling, fairness and latency auditing.",
+    },
+    {
+      title: "Full-Stack Web Systems",
+      description:
+        "Next.js App Router, TypeScript, FastAPI serverless endpoints, PostgreSQL/Prisma, and role-based auth.",
+    },
+    {
+      title: "Production Delivery",
+      description:
+        "End-to-end deployment on Vercel, automated media pipelines, strict type/build verification, and SEO.",
+    },
+  ],
+};
 
 export const skillCategories: SkillCategory[] = [
   {
@@ -271,6 +359,6 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Tools & Infrastructure",
-    skills: ["Vercel", "GitHub", "LaTeX", "Webots"],
+    skills: ["Vercel", "GitHub", "Git", "Linux", "CUDA", "uv", "LaTeX", "Webots"],
   },
 ];

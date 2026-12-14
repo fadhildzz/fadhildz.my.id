@@ -1,10 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { ContactSection } from "@/components/contact-section";
 import { ExperienceList } from "@/components/experience-list";
+import { FocusSection } from "@/components/focus-section";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
 import { ProjectCard } from "@/components/project-card";
+import { Reveal } from "@/components/reveal";
 import { SkillsGrid } from "@/components/skills-grid";
 import { archiveRepos, flagshipProjects } from "@/data/portfolio";
 
@@ -12,8 +14,10 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto w-full max-w-4xl px-6">
+      <main className="mx-auto w-full max-w-5xl px-6">
         <Hero />
+
+        <FocusSection />
 
         <section
           id="projects"
@@ -28,8 +32,10 @@ export default function Home() {
           </h2>
 
           <div className="mt-10 flex flex-col gap-6">
-            {flagshipProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+            {flagshipProjects.map((project, index) => (
+              <Reveal key={project.slug} delay={index * 70}>
+                <ProjectCard project={project} />
+              </Reveal>
             ))}
           </div>
 
@@ -43,7 +49,7 @@ export default function Home() {
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start justify-between gap-4 py-4 transition-colors duration-150"
+                  className="group flex items-start justify-between gap-4 py-4 transition-colors duration-200"
                 >
                   <span>
                     <span className="block font-mono text-sm text-foreground transition-colors duration-150 group-hover:text-accent">
@@ -57,7 +63,7 @@ export default function Home() {
                     size={16}
                     strokeWidth={1.75}
                     aria-hidden="true"
-                    className="mt-0.5 shrink-0 text-muted transition-colors duration-150 group-hover:text-accent"
+                    className="mt-0.5 shrink-0 text-muted transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
                   />
                 </a>
               </li>
