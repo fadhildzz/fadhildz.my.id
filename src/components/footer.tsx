@@ -9,7 +9,7 @@ export function Footer() {
           © {copyrightYear} {profile.name}
         </p>
         <a
-          href={profile.github}
+          href={profile.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-foreground"

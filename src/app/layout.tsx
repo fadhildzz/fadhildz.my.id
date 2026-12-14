@@ -17,17 +17,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const defaultTitle = `${profile.name} — ${profile.role}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.domain),
-  title: `${profile.name} — ${profile.role}`,
+  metadataBase: new URL("https://fadhildz.my.id"),
+  title: {
+    default: defaultTitle,
+    template: "%s | Fadhil Dzikri Aqila",
+  },
   description: hero.subheadline,
   openGraph: {
-    title: `${profile.name} — ${profile.role}`,
+    title: defaultTitle,
     description: hero.subheadline,
     url: profile.domain,
     siteName: profile.name,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: hero.subheadline,
+  },
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: profile.domain,
+  sameAs: [profile.github, profile.linkedin, profile.kaggle],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -40,6 +59,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-full bg-background font-sans text-foreground">
         <ThemeProvider>
           {children}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          />
           <Analytics />
           <SpeedInsights />
         </ThemeProvider>

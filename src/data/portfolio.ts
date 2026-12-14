@@ -7,6 +7,7 @@ export interface Profile {
   github: string;
   linkedin: string;
   kaggle: string;
+  sourceUrl: string;
 }
 
 export interface CtaLink {
@@ -34,6 +35,9 @@ export interface Project {
   repoUrl?: string;
   publication?: string;
   sourceNote?: string;
+  problem: string;
+  architecture: string[];
+  results: string[];
   highlights: string[];
 }
 
@@ -71,6 +75,7 @@ export const profile: Profile = {
   github: "https://github.com/fadhildzz",
   linkedin: "https://linkedin.com/in/fadhil-dzikri",
   kaggle: "https://kaggle.com/fadhildz",
+  sourceUrl: "https://github.com/fadhildzz/fadhildz.my.id",
 };
 
 export const hero: HeroContent = {
@@ -109,6 +114,18 @@ export const flagshipProjects: Project[] = [
     ],
     liveUrl: "https://sleepai.vercel.app",
     repoUrl: "https://github.com/fadhildzz/sleepai",
+    problem:
+      "The original data science capstone had to be rebuilt as a serverless ML web application with a leakage-free Soft Voting Ensemble and a zero-pandas NumPy runtime.",
+    architecture: [
+      "12 raw inputs transformed into 24 engineered features in pure Python + NumPy (no pandas runtime overhead).",
+      "Soft Voting Ensemble (RandomForest + HistGradientBoosting + CalibratedSVC) evaluated via StratifiedGroupKFold to eliminate duplicate-row leakage.",
+      "Deployed as a unified Next.js App Router frontend + FastAPI Python Serverless Function on Vercel.",
+    ],
+    results: [
+      "89.30% accuracy with a 0.8646 macro-F1 score.",
+      "0.9109 ROC-AUC under StratifiedGroupKFold evaluation designed to eliminate duplicate-row leakage.",
+      "Live at sleepai.vercel.app as a unified Next.js and FastAPI serverless application.",
+    ],
     highlights: [
       "12 raw inputs transformed into 24 engineered features in pure Python + NumPy (no pandas runtime overhead).",
       "Soft Voting Ensemble (RandomForest + HistGradientBoosting + CalibratedSVC) evaluated via StratifiedGroupKFold to eliminate duplicate-row leakage.",
@@ -125,6 +142,18 @@ export const flagshipProjects: Project[] = [
     metrics: ["83.10% Test Acc", "0.8101 Macro-F1", "95.57% Hit@3", "136.2 ms/CV"],
     stack: ["Python", "PyTorch", "Sentence-BERT", "XGBoost", "scikit-learn", "LaTeX"],
     publication: "Accepted — 2026 3rd BTS-I2C (IEEE)",
+    problem:
+      "Multi-class resume classification and top-k job recommendation needed a fair benchmark of TF-IDF against fine-tuned Sentence-BERT, audited for minority-class fairness gaps and inference latency.",
+    architecture: [
+      "Fair cross-validation benchmark across 40 tuned models and 2 hybrid late-fusion ensembles.",
+      "Compared TF-IDF and fine-tuned Sentence-BERT for multi-class resume classification and top-k job recommendation.",
+      "Winning model: Hybrid Late Fusion Calibrated Blend (0.1 TF-IDF XGBoost + 0.9 Fine-Tuned SBERT Ridge).",
+    ],
+    results: [
+      "83.10% test accuracy with a 0.8101 macro-F1 score.",
+      "95.57% Hit@3 and 0.9065 NDCG@3 from the winning hybrid late-fusion blend.",
+      "Statistically significant gains over standalone baselines, with 136.2 ms warm median inference latency per CV and full reproducibility.",
+    ],
     highlights: [
       "Fair cross-validation benchmark across 40 tuned models and 2 hybrid late-fusion ensembles.",
       "Winning Hybrid Late Fusion Calibrated Blend (0.1 TF-IDF XGBoost + 0.9 Fine-Tuned SBERT Ridge) achieved 0.9065 NDCG@3 and statistically significant gains over standalone baselines.",
@@ -148,7 +177,19 @@ export const flagshipProjects: Project[] = [
       "Tailwind CSS",
     ],
     liveUrl: "https://tkmedinacianjur.sch.id",
-    sourceNote: "Private Repo — Production Case Study",
+    sourceNote: "Private repository — production case study",
+    problem:
+      "TK Medina needed a live school portal with online student admission (PPDB), a media gallery, and a role-based admin CMS.",
+    architecture: [
+      "Public portal (profile, programs, news, lightbox gallery) plus online PPDB registration and live status tracking.",
+      "Custom HMAC-signed HTTP-only cookie authentication with ADMIN and TEACHER roles, CSV export, and tag-based cache revalidation.",
+      "End-to-end image optimization pipeline combining client-side WebP compression and Cloudinary server transformations.",
+    ],
+    results: [
+      "Live in production at tkmedinacianjur.sch.id.",
+      "207+ optimized photos served through the image optimization pipeline.",
+      "Role-based ADMIN and TEACHER CMS with CSV export and live PPDB status tracking.",
+    ],
     highlights: [
       "Public portal (profile, programs, news, lightbox gallery) plus online PPDB registration and live status tracking.",
       "Custom HMAC-signed HTTP-only cookie authentication with ADMIN and TEACHER roles, CSV export, and tag-based cache revalidation.",
