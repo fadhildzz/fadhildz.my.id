@@ -1,6 +1,17 @@
 "use client";
 
-import { ArrowRight, Check, Copy, FileText, Moon, Search, Sun } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  Copy,
+  Download,
+  FileText,
+  Moon,
+  Printer,
+  Search,
+  Sun,
+} from "lucide-react";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import {
@@ -10,6 +21,7 @@ import {
   type ElementType,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
+import { engineeringNotes } from "@/data/notes";
 import {
   flagshipProjects,
   navigation,
@@ -26,6 +38,8 @@ interface CommandPaletteProps {
 type CommandAction =
   | { type: "section"; href: string }
   | { type: "case-study"; slug: string }
+  | { type: "navigate"; href: string }
+  | { type: "download"; href: string }
   | { type: "copy-email" }
   | { type: "external"; url: string }
   | { type: "toggle-theme" };
@@ -129,7 +143,7 @@ function CommandPalettePanel({ onClose }: { onClose: () => void }) {
     copyTimeoutRef.current = setTimeout(() => {
       setEmailCopied(false);
       onClose();
-    }, 700);
+    }, 1400);
   }
 
   function performItem(item: CommandItem) {
@@ -141,6 +155,20 @@ function CommandPalettePanel({ onClose }: { onClose: () => void }) {
         onClose();
         router.push(`/projects/${item.action.slug}`);
         break;
+      case "navigate":
+        onClose();
+        router.push(item.action.href);
+        break;
+      case "download": {
+        onClose();
+        const link = document.createElement("a");
+        link.href = item.action.href;
+        link.download = "";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        break;
+      }
       case "copy-email":
         void copyEmail();
         break;
@@ -176,6 +204,30 @@ function CommandPalettePanel({ onClose }: { onClose: () => void }) {
       Icon: FileText,
       action: { type: "case-study", slug: project.slug } as CommandAction,
     })),
+    ...engineeringNotes.map((note) => ({
+      id: `note-${note.slug}`,
+      label: note.title,
+      hint: "Engineering note",
+      keywords: `${note.title} ${note.tags.join(" ")} note write-up leakage serverless`,
+      Icon: BookOpen,
+      action: { type: "navigate", href: `/notes/${note.slug}` } as CommandAction,
+    })),
+    {
+      id: "open-cv",
+      label: "Open / Print CV",
+      hint: "/cv",
+      keywords: "cv resume print pdf curriculum vitae",
+      Icon: Printer,
+      action: { type: "navigate", href: "/cv" } as CommandAction,
+    },
+    {
+      id: "download-cv",
+      label: "Download CV",
+      hint: "PDF",
+      keywords: "cv resume download pdf file",
+      Icon: Download,
+      action: { type: "download", href: "/cv.pdf" } as CommandAction,
+    },
     {
       id: "copy-email",
       label: emailCopied ? "Email copied" : "Copy email",
@@ -340,6 +392,18 @@ function CommandPalettePanel({ onClose }: { onClose: () => void }) {
             </li>
           ) : null}
         </ul>
+
+        {emailCopied ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fade-up-in flex items-center gap-2 border-t border-border bg-background px-4 py-2.5 text-xs text-foreground"
+          >
+            <Check size={14} strokeWidth={1.75} aria-hidden="true" className="text-accent" />
+            Email copied to clipboard
+            <span className="font-mono text-muted">{profile.email}</span>
+          </div>
+        ) : null}
 
         <div className="flex items-center gap-4 border-t border-border px-4 py-2.5 font-mono text-[11px] text-muted">
           <span>↑↓ Navigate</span>

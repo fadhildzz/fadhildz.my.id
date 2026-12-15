@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { ContactSection } from "@/components/contact-section";
 import { ExperienceList } from "@/components/experience-list";
 import { FocusSection } from "@/components/focus-section";
@@ -8,6 +9,7 @@ import { Navbar } from "@/components/navbar";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { SkillsGrid } from "@/components/skills-grid";
+import { engineeringNotes } from "@/data/notes";
 import { archiveRepos, flagshipProjects } from "@/data/portfolio";
 
 export default function Home() {
@@ -101,6 +103,63 @@ export default function Home() {
           <div className="mt-10">
             <SkillsGrid />
           </div>
+        </section>
+
+        <section
+          id="notes"
+          aria-labelledby="notes-heading"
+          className="scroll-mt-20 border-t border-border py-16 sm:py-20"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <h2
+              id="notes-heading"
+              className="text-2xl font-semibold tracking-tight text-foreground"
+            >
+              Engineering Notes
+            </h2>
+            <Link
+              href="/notes"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors duration-150 hover:text-accent"
+            >
+              All notes
+              <ArrowUpRight
+                size={14}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="transition-[transform,color] duration-200"
+              />
+            </Link>
+          </div>
+          <ul className="mt-10 divide-y divide-border border-y border-border">
+            {engineeringNotes.map((note, index) => (
+              <li key={note.slug}>
+                <Reveal delay={index * 70}>
+                  <Link
+                    href={`/notes/${note.slug}`}
+                    className="group flex items-start justify-between gap-4 py-5"
+                  >
+                    <span>
+                      <span className="block text-base font-medium text-foreground transition-colors duration-150 group-hover:text-accent">
+                        {note.title}
+                      </span>
+                      <span className="mt-1 block max-w-2xl text-sm leading-relaxed text-muted">
+                        {note.summary}
+                      </span>
+                      <span className="mt-2 block font-mono text-xs text-muted">
+                        {note.readingTime} · {note.tags.join(" · ")}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="mt-1 shrink-0 text-muted transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                    />
+                  </Link>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section

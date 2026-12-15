@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { copyrightYear, profile } from "@/data/portfolio";
 import { GithubIcon } from "./social-icons";
 
@@ -8,7 +9,7 @@ const nameLineTwo = nameParts.slice(1).join(" ");
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-border print:hidden">
       <div className="mx-auto w-full max-w-5xl px-6 py-12 sm:py-16">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -22,6 +23,18 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link
+              href="/notes"
+              className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors duration-150 hover:text-foreground"
+            >
+              Notes
+            </Link>
+            <Link
+              href="/cv"
+              className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors duration-150 hover:text-foreground"
+            >
+              CV
+            </Link>
             <a
               href={profile.github}
               target="_blank"

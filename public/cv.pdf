@@ -1,0 +1,89 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 3940 >>
+stream
+BT /F2 22 Tf 1 0 0 1 48 722 Tm (Fadhil Dzikri Aqila) Tj ET
+BT /F1 13 Tf 1 0 0 1 48 701 Tm (AI/ML & Full-Stack Engineer) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 684.5 Tm (Indonesia | delonfadhil@gmail.com | fadhildz.my.id) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 670.5 Tm (github.com/fadhildzz | linkedin.com/in/fadhil-dzikri | kaggle.com/fadhildz) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 645.5 Tm (Graduate researcher in Electrical Engineering at Telkom University. I bridge leakage-) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 630.5 Tm (free ML/NLP modeling with fast, maintainable Next.js and FastAPI applications.) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 605 Tm (EDUCATION) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 579.5 Tm (M.Eng. in Electrical Engineering \(S2\) - Telkom University \(Ongoing\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 564.5 Tm (Focus: Applied NLP, Resume Classification & Recommendation Systems.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 549.5 Tm (B.Eng. in Computer Engineering \(S1\) - Telkom University) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 534.5 Tm (Graduated with focus on Machine Learning, Robotics, and Software Systems.) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 509 Tm (EXPERIENCE) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 483.5 Tm (Independent Full-Stack Developer - TK Medina \(tkmedinacianjur.sch.id\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 468.5 Tm (Designed, built, and deployed production school web platform and PPDB system.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 453.5 Tm (Full-Stack Web Developer Intern \(Kerja Praktek\) - PT Jahida Hijrah Thoyyibah) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 438.5 Tm (Developed an internal full-stack web application.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 423.5 Tm (Practicum Assistant & Laboratory Inventory Staff - SEA Laboratory, Telkom University) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 408.5 Tm (Assisted undergraduate lab sessions and managed laboratory hardware inventory.) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 383 Tm (PUBLICATIONS) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 357.5 Tm (IEEE 2026 BTS-I2C Accepted Research Paper) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 342.5 Tm (Hybrid NLP Resume Classification & Recommendation - Accepted, 2026 3rd BTS-I2C \(IEEE\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 327.5 Tm (40-model fair benchmark comparing TF-IDF and fine-tuned Sentence-BERT for multi-class) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 312.5 Tm (resume classification and top-k job recommendation.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 48 298.5 Tm (83.10% Test Acc | 0.8101 Macro-F1 | 95.57% Hit@3 | 136.2 ms/CV) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 273 Tm (SELECTED PROJECTS) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 247.5 Tm (SleepAI - End-to-End Sleep Disorder Risk Predictor) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 232.5 Tm (Rebuilt a data science capstone into a serverless ML web application using a leakage-) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 217.5 Tm (free Soft Voting Ensemble and zero-pandas NumPy runtime. 89.30% Accuracy, 0.8646) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 202.5 Tm (Macro-F1, 0.9109 ROC-AUC. StratifiedGroupKFold evaluation over 374 rows / 109 unique) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 187.5 Tm (profiles \(242 duplicate records\). Next.js 16.5 + FastAPI on Vercel Serverless. Live:) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 172.5 Tm (sleepai.vercel.app) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 157.5 Tm (Hybrid NLP Resume Classification & Recommendation \(IEEE 2026 BTS-I2C\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 142.5 Tm (83.10% Test Acc, 0.8101 Macro-F1, 95.57% Hit@3, 136.2 ms/CV. Winning Hybrid Late Fusion) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 127.5 Tm (Calibrated Blend \(0.1 TF-IDF XGBoost + 0.9 Fine-Tuned SBERT Ridge\) from a 40-model) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 112.5 Tm (benchmark.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 97.5 Tm (TK Medina School Portal & Online PPDB - Production Full-Stack) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 82.5 Tm (Live production at tkmedinacianjur.sch.id. Next.js 16.5, Prisma + Neon PostgreSQL,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 67.5 Tm (Cloudinary + sharp/WebP pipeline \(~72% smaller across 207 gallery photos in 31 albums\),) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Length 621 >>
+stream
+BT /F1 10.5 Tf 1 0 0 1 48 733.5 Tm (Cloudflare Turnstile, HMAC-signed HTTP-only cookie auth \(ADMIN/TEACHER\).) Tj ET
+BT /F2 11 Tf 1 0 0 1 48 708 Tm (CORE SKILLS) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 682.5 Tm (AI/ML & Data: Python, PyTorch, Sentence-BERT, scikit-learn, XGBoost, NumPy) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 667.5 Tm (Full-Stack Web: Next.js 16.5, TypeScript, Tailwind CSS, FastAPI, Prisma, Neon) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 652.5 Tm (PostgreSQL, Cloudinary, sharp, Cloudflare Turnstile) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 48 637.5 Tm (Tools & Infrastructure: Vercel, GitHub, Git, Linux, CUDA, uv, LaTeX, Webots) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+7 0 obj
+<< /Type /Pages /Kids [5 0 R 6 0 R] /Count 2 >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000004146 00000 n 
+0000004818 00000 n 
+0000004954 00000 n 
+0000005090 00000 n 
+0000005153 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+5202
+%%EOF

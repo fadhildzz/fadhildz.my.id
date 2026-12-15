@@ -2,18 +2,40 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { navigation } from "@/data/portfolio";
 import { CommandPalette } from "./command-palette";
 import { ThemeToggle } from "./theme-toggle";
 
+function subscribe() {
+  return () => {};
+}
+
+let macCache: boolean | null = null;
+
+function getIsMac() {
+  if (macCache === null) {
+    macCache = /Mac|iPhone|iPad|iPod/i.test(
+      navigator.platform || navigator.userAgent,
+    );
+  }
+  return macCache;
+}
+
+function getServerIsMac() {
+  return false;
+}
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  // OS-aware shortcut badge: the server snapshot is always false ("Ctrl K"),
+  // so hydration is stable; macOS clients swap to "⌘K" after hydration.
+  const isMac = useSyncExternalStore(subscribe, getIsMac, getServerIsMac);
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md print:hidden">
         <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-6">
           <Link
             href="/"
@@ -32,6 +54,12 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            <Link
+              href="/notes"
+              className="text-sm text-muted transition-colors duration-150 hover:text-foreground"
+            >
+              Notes
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -41,7 +69,7 @@ export function Navbar() {
               onClick={() => setIsPaletteOpen(true)}
               className="hidden h-9 items-center rounded-md border border-border bg-surface px-2.5 font-mono text-xs text-muted transition-colors duration-150 hover:border-accent hover:text-accent sm:inline-flex"
             >
-              <span aria-hidden="true">⌘K</span>
+              <span aria-hidden="true">{isMac ? "⌘K" : "Ctrl K"}</span>
             </button>
             <ThemeToggle />
             <button
@@ -71,11 +99,25 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="border-b border-border py-3 text-sm text-muted transition-colors duration-150 last:border-b-0 hover:text-foreground"
+                  className="border-b border-border py-3 text-sm text-muted transition-colors duration-150 hover:text-foreground"
                 >
                   {link.label}
                 </a>
               ))}
+              <Link
+                href="/notes"
+                onClick={() => setIsOpen(false)}
+                className="border-b border-border py-3 text-sm text-muted transition-colors duration-150 hover:text-foreground"
+              >
+                Notes
+              </Link>
+              <Link
+                href="/cv"
+                onClick={() => setIsOpen(false)}
+                className="py-3 text-sm text-muted transition-colors duration-150 hover:text-foreground"
+              >
+                CV
+              </Link>
             </div>
           </nav>
         ) : null}

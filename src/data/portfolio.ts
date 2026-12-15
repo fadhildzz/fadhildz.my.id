@@ -32,6 +32,12 @@ export interface ProofHighlight {
   slug: string;
 }
 
+export interface ProjectComparison {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -48,6 +54,8 @@ export interface Project {
   sourceNote?: string;
   problem: string;
   architecture: string[];
+  decisions?: string[];
+  comparison?: ProjectComparison;
   results: string[];
   highlights: string[];
 }
@@ -134,7 +142,7 @@ export const flagshipProjects: Project[] = [
       "Rebuilt a data science capstone into a serverless ML web application using a leakage-free Soft Voting Ensemble and zero-pandas NumPy runtime.",
     metrics: ["89.30% Accuracy", "0.8646 Macro-F1", "0.9109 ROC-AUC"],
     stack: [
-      "Next.js 16",
+      "Next.js 16.5",
       "TypeScript",
       "Tailwind CSS",
       "FastAPI",
@@ -145,16 +153,23 @@ export const flagshipProjects: Project[] = [
     repoUrl: "https://github.com/fadhildzz/sleepai",
     badge: "Live · 2026",
     problem:
-      "The original data science capstone had to be rebuilt as a serverless ML web application with a leakage-free Soft Voting Ensemble and a zero-pandas NumPy runtime.",
+      "A data audit of the 374-row capstone dataset found only 109 unique profiles behind 242 duplicate records. Random train/test splits placed rows from the same profile on both sides, so identity leaked into evaluation and inflated scores. The rebuild therefore had two constraints: evaluation grouped by profile, and inference that runs as a FastAPI function on Vercel Serverless with pure Python + NumPy feature engineering and zero pandas at runtime.",
     architecture: [
-      "12 raw inputs transformed into 24 engineered features in pure Python + NumPy (no pandas runtime overhead).",
-      "Soft Voting Ensemble (RandomForest + HistGradientBoosting + CalibratedSVC) evaluated via StratifiedGroupKFold to eliminate duplicate-row leakage.",
-      "Deployed as a unified Next.js App Router frontend + FastAPI Python Serverless Function on Vercel.",
+      "Next.js 16.5 (App Router, TypeScript) collects 12 raw inputs and calls a FastAPI inference endpoint deployed as a Python Serverless Function on Vercel.",
+      "Pure Python + NumPy transforms the 12 raw inputs into 24 engineered features at runtime — no pandas import, keeping serverless cold starts and deployment size down.",
+      "A Soft Voting Ensemble averages predicted probabilities from RandomForest, HistGradientBoosting, and CalibratedSVC.",
+      "Offline evaluation uses StratifiedGroupKFold grouped by profile, so no profile appears in both training and validation folds.",
+    ],
+    decisions: [
+      "Detect leakage before tuning: 242 duplicate records across 374 rows (109 unique profiles) invalidated random KFold, so it was discarded as an evaluation protocol.",
+      "StratifiedGroupKFold (groups = profile, stratify = label) is the only trusted evaluation — headline metrics are reported under this grouped protocol, not a random split.",
+      "CalibratedSVC inside the soft vote: SVC probabilities are calibrated first so they are comparable with the tree ensembles when averaged.",
+      "NumPy-only feature engineering at inference replaces DataFrame operations, avoiding the pandas import cost on Vercel Serverless while keeping the 12 → 24 feature transform explicit and testable.",
     ],
     results: [
       "89.30% accuracy with a 0.8646 macro-F1 score.",
-      "0.9109 ROC-AUC under StratifiedGroupKFold evaluation designed to eliminate duplicate-row leakage.",
-      "Live at sleepai.vercel.app as a unified Next.js and FastAPI serverless application.",
+      "0.9109 ROC-AUC (OvR) under StratifiedGroupKFold evaluation, replacing the inflated random-split scores caused by duplicate profiles.",
+      "Live at sleepai.vercel.app as a unified Next.js 16.5 frontend + FastAPI serverless application with a zero-pandas NumPy runtime.",
     ],
     highlights: [
       "12 raw inputs transformed into 24 engineered features in pure Python + NumPy (no pandas runtime overhead).",
@@ -175,10 +190,44 @@ export const flagshipProjects: Project[] = [
     problem:
       "Multi-class resume classification and top-k job recommendation needed a fair benchmark of TF-IDF against fine-tuned Sentence-BERT, audited for minority-class fairness gaps and inference latency.",
     architecture: [
-      "Fair cross-validation benchmark across 40 tuned models and 2 hybrid late-fusion ensembles.",
-      "Compared TF-IDF and fine-tuned Sentence-BERT for multi-class resume classification and top-k job recommendation.",
-      "Winning model: Hybrid Late Fusion Calibrated Blend (0.1 TF-IDF XGBoost + 0.9 Fine-Tuned SBERT Ridge).",
+      "Fair cross-validation benchmark across 40 tuned models and 2 hybrid late-fusion ensembles, all scored under the same folds, preprocessing, and metrics.",
+      "Two candidate signals compared head-to-head: TF-IDF lexical features and fine-tuned Sentence-BERT (SBERT) semantic embeddings, for multi-class resume classification and top-k job recommendation.",
+      "Winning model: Hybrid Late Fusion Calibrated Blend (0.1 TF-IDF XGBoost + 0.9 Fine-Tuned SBERT Ridge), blending calibrated probabilities after each model is trained.",
     ],
+    decisions: [
+      "One fair protocol for every candidate: shared cross-validation folds and identical ranking metrics (Hit@3, NDCG@3) so TF-IDF and SBERT results are directly comparable across all 40 tuned models.",
+      "Late fusion over feature concatenation: the lexical TF-IDF + XGBoost signal (weight 0.1) and semantic fine-tuned SBERT + Ridge signal (weight 0.9) are calibrated, then blended — each view stays interpretable and independently auditable.",
+      "Ranking metrics alongside accuracy: job recommendation is a top-k problem, so Hit@3 and NDCG@3 are reported next to classification accuracy and Macro-F1.",
+      "Fairness and leakage audit before accepting the headline result: minority-class gaps, shared-fold leakage checks, and warm inference latency (136.2 ms/CV) were reviewed alongside the 83.10% test accuracy.",
+    ],
+    comparison: {
+      caption:
+        "Headline figures are the verified results of the submitted hybrid model. Standalone TF-IDF and SBERT baselines were scored in the same 40-model benchmark and are reported in the paper.",
+      columns: ["Approach", "Accuracy", "Hit@3", "Latency", "Fairness / leakage audit"],
+      rows: [
+        [
+          "TF-IDF + XGBoost",
+          "Baseline",
+          "Baseline",
+          "—",
+          "Lexical baseline in the shared-fold 40-model benchmark; leakage-audited under the same CV protocol",
+        ],
+        [
+          "Fine-tuned SBERT + Ridge",
+          "Baseline",
+          "Baseline",
+          "—",
+          "Semantic baseline in the shared-fold 40-model benchmark; minority-class fairness gaps audited",
+        ],
+        [
+          "Hybrid Late Fusion (submitted)",
+          "83.10%",
+          "95.57%",
+          "136.2 ms/CV",
+          "0.8101 Macro-F1 · 0.9065 NDCG@3 · statistically significant vs standalone baselines",
+        ],
+      ],
+    },
     results: [
       "83.10% test accuracy with a 0.8101 macro-F1 score.",
       "95.57% Hit@3 and 0.9065 NDCG@3 from the winning hybrid late-fusion blend.",
@@ -197,29 +246,39 @@ export const flagshipProjects: Project[] = [
     category: "Production Full-Stack",
     summary:
       "Live school portal, online student admission (PPDB), media gallery, and role-based admin CMS built for TK Medina.",
-    metrics: ["Live Production", "207+ Optimized Photos", "RBAC Admin CMS"],
+    metrics: ["Live Production", "207 Photos · 31 Albums", "~72% Smaller Images"],
     stack: [
-      "Next.js 16",
+      "Next.js 16.5",
       "TypeScript",
       "Prisma",
       "Neon PostgreSQL",
       "Cloudinary",
+      "sharp",
+      "Cloudflare Turnstile",
       "Tailwind CSS",
     ],
     liveUrl: "https://tkmedinacianjur.sch.id",
     badge: "Production · Live",
     sourceNote: "Private repository — production case study",
     problem:
-      "TK Medina needed a live school portal with online student admission (PPDB), a media gallery, and a role-based admin CMS.",
+      "TK Medina needed a live school portal with online student admission (PPDB), a large photo gallery, and a staff CMS with strict role separation. Parents submit registrations from public forms, teachers manage content and admissions, and admins control users — all against production data with spam/bot exposure on the public side.",
     architecture: [
-      "Public portal (profile, programs, news, lightbox gallery) plus online PPDB registration and live status tracking.",
-      "Custom HMAC-signed HTTP-only cookie authentication with ADMIN and TEACHER roles, CSV export, and tag-based cache revalidation.",
-      "End-to-end image optimization pipeline combining client-side WebP compression and Cloudinary server transformations.",
+      "Public portal (profile, programs, news, lightbox gallery) plus online PPDB registration and live status tracking for applicants.",
+      "Next.js 16.5 App Router using Cache Components and Partial Prefetching, with Prisma + Neon PostgreSQL as the data layer and tag-based cache revalidation after CMS writes.",
+      "Custom HMAC-signed HTTP-only cookie authentication with ADMIN and TEACHER roles, CSV export of PPDB records, and Cloudflare Turnstile on public forms.",
+      "Image pipeline: client-side WebP compression plus server-side sharp processing and Cloudinary transformations, serving 207 gallery photos across 31 albums at roughly 72% smaller size.",
+    ],
+    decisions: [
+      "Cache Components + Partial Prefetching: the public portal shell is prefetched and cached, while PPDB status and CMS views render fresh per request instead of one caching strategy for everything.",
+      "HMAC-signed HTTP-only cookies instead of client-readable tokens: the session cannot be read by page JavaScript, and ADMIN / TEACHER authorization is enforced server-side on every CMS action.",
+      "Cloudflare Turnstile on public PPDB forms: bot submissions are filtered at the edge without CAPTCHA friction for parents registering on mobile devices.",
+      "Optimize images once at upload (sharp + WebP + Cloudinary) rather than resizing per request — about 72% smaller across the 207 photos in 31 albums, with faster gallery loads for every visitor.",
+      "Tag-based cache revalidation: a CMS edit invalidates only the affected portal or PPDB views instead of flushing the whole cache.",
     ],
     results: [
       "Live in production at tkmedinacianjur.sch.id.",
-      "207+ optimized photos served through the image optimization pipeline.",
-      "Role-based ADMIN and TEACHER CMS with CSV export and live PPDB status tracking.",
+      "207 gallery photos in 31 albums served through the sharp/WebP + Cloudinary pipeline at ~72% smaller size.",
+      "Role-based ADMIN and TEACHER CMS with CSV export, live PPDB status tracking, and Turnstile-protected public forms.",
     ],
     highlights: [
       "Public portal (profile, programs, news, lightbox gallery) plus online PPDB registration and live status tracking.",
@@ -301,14 +360,14 @@ export const experienceGroups: ExperienceGroup[] = [
     title: "Education",
     items: [
       {
-        title: "M.Eng. in Electrical Engineering",
+        title: "M.Eng. in Electrical Engineering (S2)",
         organization: "Telkom University",
         period: "Ongoing",
         description:
           "Focus: Applied NLP, Resume Classification & Recommendation Systems.",
       },
       {
-        title: "B.Eng. in Computer Engineering",
+        title: "B.Eng. in Computer Engineering (S1)",
         organization: "Telkom University",
         description:
           "Graduated with focus on Machine Learning, Robotics, and Software Systems.",
@@ -355,6 +414,8 @@ export const skillCategories: SkillCategory[] = [
       "Prisma",
       "Neon PostgreSQL",
       "Cloudinary",
+      "sharp",
+      "Cloudflare Turnstile",
     ],
   },
   {

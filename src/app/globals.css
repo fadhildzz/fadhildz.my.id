@@ -88,6 +88,48 @@ body {
   }
 }
 
+@media print {
+  :root,
+  .dark {
+    --background: #ffffff;
+    --surface: #ffffff;
+    --border: #d4d4d8;
+    --foreground: #09090b;
+    --muted: #3f3f46;
+    --accent: #09090b;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a {
+    color: #09090b !important;
+    text-decoration: none !important;
+  }
+}
+
+@page {
+  margin: 18mm 16mm;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

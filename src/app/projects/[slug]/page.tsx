@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { Footer } from "@/components/footer";
 import { GithubIcon } from "@/components/social-icons";
 import { Navbar } from "@/components/navbar";
+import { engineeringNotes } from "@/data/notes";
 import { flagshipProjects, profile } from "@/data/portfolio";
 
 export function generateStaticParams() {
@@ -35,13 +37,11 @@ export async function generateMetadata({
       url: `${profile.domain}/projects/${project.slug}`,
       siteName: profile.name,
       type: "article",
-      images: ["/opengraph-image"],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: project.summary,
-      images: ["/opengraph-image"],
     },
   };
 }
@@ -163,7 +163,7 @@ export default async function ProjectPage({
               id="problem-heading"
               className="text-xl font-semibold tracking-tight text-foreground"
             >
-              Problem &amp; Context
+              Context &amp; Problem
             </h2>
             <p className="mt-4 leading-relaxed text-muted">{project.problem}</p>
           </section>
@@ -176,16 +176,107 @@ export default async function ProjectPage({
               id="architecture-heading"
               className="text-xl font-semibold tracking-tight text-foreground"
             >
-              Architecture &amp; Key Decisions
+              System Architecture
             </h2>
-            <ul className="mt-4 divide-y divide-border border-y border-border">
+            <ArchitectureDiagram slug={project.slug} />
+            <ul className="mt-6 divide-y divide-border border-y border-border">
               {project.architecture.map((item) => (
                 <li key={item} className="py-4 text-sm leading-relaxed text-muted">
                   {item}
                 </li>
               ))}
             </ul>
+
+            {project.comparison ? (
+              <div className="mt-10">
+                <h3 className="text-base font-semibold tracking-tight text-foreground">
+                  TF-IDF vs. SBERT — benchmark comparison
+                </h3>
+                <div className="mt-4 overflow-x-auto rounded-lg border border-border">
+                  <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+                    <caption className="sr-only">
+                      {project.comparison.caption ??
+                        "Comparison of TF-IDF, SBERT, and hybrid approaches"}
+                    </caption>
+                    <thead>
+                      <tr className="border-b border-border bg-surface">
+                        {project.comparison.columns.map((column, columnIndex) => (
+                          <th
+                            key={column}
+                            scope="col"
+                            className={`px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted ${
+                              columnIndex === 0 ? "text-foreground" : ""
+                            }`}
+                          >
+                            {column}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {project.comparison.rows.map((row) => {
+                        const isSubmitted = row[0].includes("(submitted)");
+                        return (
+                          <tr
+                            key={row[0]}
+                            className={`border-b border-border last:border-b-0 ${
+                              isSubmitted ? "bg-surface" : ""
+                            }`}
+                          >
+                            {row.map((cell, cellIndex) => (
+                              <td
+                                key={`${row[0]}-${project.comparison?.columns[cellIndex]}`}
+                                className={`px-4 py-3.5 leading-relaxed ${
+                                  cellIndex === 0
+                                    ? "font-medium text-foreground"
+                                    : "text-muted"
+                                } ${
+                                  isSubmitted && cellIndex > 0
+                                    ? "font-mono text-[13px] text-foreground"
+                                    : ""
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                {project.comparison.caption ? (
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
+                    {project.comparison.caption}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
           </section>
+
+          {project.decisions ? (
+            <section
+              aria-labelledby="decisions-heading"
+              className="mt-12 border-t border-border pt-10"
+            >
+              <h2
+                id="decisions-heading"
+                className="text-xl font-semibold tracking-tight text-foreground"
+              >
+                Key Engineering Decisions
+              </h2>
+              <ol className="mt-5 flex flex-col gap-5">
+                {project.decisions.map((decision, decisionIndex) => (
+                  <li key={decision} className="flex items-start gap-4">
+                    <span className="mt-0.5 shrink-0 font-mono text-xs text-accent">
+                      {String(decisionIndex + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-sm leading-relaxed text-muted">{decision}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
 
           <section
             aria-labelledby="results-heading"
@@ -195,7 +286,7 @@ export default async function ProjectPage({
               id="results-heading"
               className="text-xl font-semibold tracking-tight text-foreground"
             >
-              Verified Outcomes
+              Verified Results
             </h2>
             <ul className="mt-5 flex flex-col gap-4">
               {project.results.map((item) => (
@@ -211,6 +302,48 @@ export default async function ProjectPage({
               ))}
             </ul>
           </section>
+
+          {engineeringNotes.filter((note) => note.relatedProjectSlug === project.slug)
+            .length > 0 ? (
+            <section
+              aria-labelledby="related-notes-heading"
+              className="mt-12 border-t border-border pt-10"
+            >
+              <h2
+                id="related-notes-heading"
+                className="text-xl font-semibold tracking-tight text-foreground"
+              >
+                Engineering Notes from This Project
+              </h2>
+              <ul className="mt-5 divide-y divide-border border-y border-border">
+                {engineeringNotes
+                  .filter((note) => note.relatedProjectSlug === project.slug)
+                  .map((note) => (
+                    <li key={note.slug}>
+                      <Link
+                        href={`/notes/${note.slug}`}
+                        className="group flex items-center justify-between gap-4 py-4"
+                      >
+                        <span>
+                          <span className="block text-sm font-medium text-foreground transition-colors duration-150 group-hover:text-accent">
+                            {note.title}
+                          </span>
+                          <span className="mt-0.5 block font-mono text-xs text-muted">
+                            {note.readingTime} · {note.tags.join(" · ")}
+                          </span>
+                        </span>
+                        <ArrowRight
+                          size={14}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                          className="shrink-0 text-muted transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          ) : null}
 
           <section
             aria-labelledby="stack-heading"
