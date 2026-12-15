@@ -95,7 +95,7 @@ export const copyrightYear = 2026;
 
 export const profile: Profile = {
   name: "Fadhil Dzikri Aqila",
-  role: "AI/ML Engineer & Full-Stack Developer",
+  role: "AI/ML & Full-Stack Engineer",
   location: "Indonesia",
   domain: "https://fadhildz.my.id",
   email: "delonfadhil@gmail.com",
@@ -106,7 +106,7 @@ export const profile: Profile = {
 };
 
 export const hero: HeroContent = {
-  eyebrow: "AI/ML Engineer · Full-Stack Developer",
+  eyebrow: "AI/ML & Full-Stack Engineer",
   headline:
     "Building rigorous machine learning systems and production web applications.",
   subheadline:
@@ -320,7 +320,7 @@ export const experienceGroups: ExperienceGroup[] = [
 export const focus: FocusContent = {
   heading: "Engineering Focus",
   philosophy:
-    "I bridge leakage-free ML/NLP research with fast, maintainable full-stack delivery. Every model is held to strict cross-validation and fairness audits, and every product ships as a typed, production-grade web application.",
+    "Every project is held to the same engineering standard: evaluation rigor before a model is trusted, clean architecture that stays maintainable as a system grows, and production reliability verified with strict type, lint, and build checks before release.",
   areas: [
     {
       title: "Applied ML & NLP",

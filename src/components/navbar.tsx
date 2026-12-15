@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { navigation, profile } from "@/data/portfolio";
+import { navigation } from "@/data/portfolio";
 import { CommandPalette } from "./command-palette";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -17,9 +17,9 @@ export function Navbar() {
         <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-6">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-foreground transition-colors duration-150 hover:text-accent"
+            className="whitespace-nowrap text-sm font-semibold tracking-[-0.025em] text-foreground transition-colors duration-150 hover:text-accent sm:text-[0.9375rem]"
           >
-            {profile.name}
+            fadhildz.
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
