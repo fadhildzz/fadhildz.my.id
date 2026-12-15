@@ -65,8 +65,8 @@ export default async function NotePage({
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto w-full max-w-3xl px-6">
-        <article className="py-12 sm:py-16">
+      <main className="mx-auto w-full max-w-5xl px-6 sm:px-8">
+        <article className="max-w-3xl py-12 sm:py-16">
           <Link
             href="/notes"
             className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-accent"
@@ -90,14 +90,14 @@ export default async function NotePage({
             {note.title}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{note.summary}</p>
-          <p className="mt-4 font-mono text-xs text-muted">
+          <p className="mt-4 font-mono text-xs tabular-nums text-muted">
             {profile.name} · {note.date} · {note.readingTime}
           </p>
 
           {note.sections.map((section) => (
             <section
               key={section.heading}
-              className="mt-12 border-t border-border pt-8"
+              className="mt-12 border-t border-border/60 pt-8"
               aria-label={section.heading}
             >
               <h2 className="text-xl font-semibold tracking-tight text-foreground">
@@ -141,7 +141,7 @@ export default async function NotePage({
           {relatedProject ? (
             <section
               aria-labelledby="related-project-heading"
-              className="mt-14 border-t border-border pt-8"
+              className="mt-14 border-t border-border/60 pt-8"
             >
               <h2
                 id="related-project-heading"
@@ -157,7 +157,7 @@ export default async function NotePage({
                   <span className="block font-medium text-foreground transition-colors duration-150 group-hover:text-accent">
                     {relatedProject.title}
                   </span>
-                  <span className="mt-1 block font-mono text-xs text-muted">
+                  <span className="mt-1 block font-mono text-xs tabular-nums text-muted">
                     {relatedProject.metrics.join(" · ")}
                   </span>
                 </span>

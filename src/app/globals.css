@@ -10,11 +10,12 @@
   --muted: #52525b;
   --accent: #2563eb;
   --live: #059669;
-  --ambient-glow-alpha: 6%;
-  --ambient-dot-opacity: 0.28;
-  --hero-spotlight-alpha: 6%;
+  --ambient-glow-alpha: 4%;
+  --ambient-dot-opacity: 0.18;
+  --hero-spotlight-alpha: 5%;
   --card-highlight-alpha: 5%;
   --card-border-alpha: 26%;
+  --sheen-border-alpha: 28%;
 }
 
 .dark {
@@ -25,11 +26,12 @@
   --muted: #a1a1aa;
   --accent: #3b82f6;
   --live: #10b981;
-  --ambient-glow-alpha: 13%;
-  --ambient-dot-opacity: 0.42;
-  --hero-spotlight-alpha: 12%;
+  --ambient-glow-alpha: 6%;
+  --ambient-dot-opacity: 0.24;
+  --hero-spotlight-alpha: 8%;
   --card-highlight-alpha: 9%;
   --card-border-alpha: 34%;
+  --sheen-border-alpha: 36%;
 }
 
 @theme inline {
@@ -160,6 +162,13 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
 }
 
 .hero-ambient::before {
@@ -177,8 +186,7 @@ body {
   animation: hero-breathe 16s ease-in-out infinite;
 }
 
-.hero-ambient::after {
-  content: "";
+.hero-grid-bg {
   position: absolute;
   inset: -28px;
   background-image: radial-gradient(
@@ -187,8 +195,18 @@ body {
   );
   background-size: 26px 26px;
   opacity: var(--ambient-dot-opacity);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 62%);
-  mask-image: linear-gradient(to bottom, black 0%, transparent 62%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 62% 68% at 50% 50%,
+    #000 0%,
+    rgba(0, 0, 0, 0.8) 42%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse 62% 68% at 50% 50%,
+    #000 0%,
+    rgba(0, 0, 0, 0.8) 42%,
+    transparent 76%
+  );
   animation: hero-drift 18s ease-in-out infinite;
 }
 
@@ -209,6 +227,13 @@ body {
   );
   opacity: 0;
   transition: opacity 450ms ease;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
 }
 
 .hero-spotlight[data-cursor-active="true"] .hero-cursor-spotlight {
@@ -278,52 +303,54 @@ body {
   opacity: 1;
 }
 
+/* --- Project card border sheen (pointer-driven, fine pointers only) --- */
+.sheen-card {
+  position: relative;
+}
+
+.sheen-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sheen-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) var(--sheen-border-alpha), transparent),
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sheen-card[data-sheen-active="true"]::after {
+    opacity: 1;
+  }
+}
+
 @media (hover: none), (pointer: coarse) {
   .hero-cursor-spotlight,
   .spotlight-card::before,
-  .spotlight-card--border::after {
+  .spotlight-card--border::after,
+  .sheen-card::after {
     display: none;
   }
-}
-
-/* --- 1px hairline beam sweep --- */
-@keyframes beam-sweep {
-  0% {
-    transform: translateX(-130%);
-    opacity: 0;
-  }
-  12%,
-  55% {
-    opacity: 1;
-  }
-  70%,
-  100% {
-    transform: translateX(380%);
-    opacity: 0;
-  }
-}
-
-.hairline-beam {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hairline-beam > span {
-  display: block;
-  height: 100%;
-  width: 28%;
-  transform: translateX(-130%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--accent) 70%, transparent),
-    transparent
-  );
-  animation: beam-sweep 8s ease-in-out infinite;
 }
 
 /* --- Architecture diagram data-flow --- */
@@ -433,13 +460,13 @@ body {
 
   .hero-ambient,
   .hero-cursor-spotlight,
-  .hairline-beam,
   .diagram-flow-line {
     display: none !important;
   }
 
   .spotlight-card::before,
-  .spotlight-card--border::after {
+  .spotlight-card--border::after,
+  .sheen-card::after {
     display: none !important;
   }
 
@@ -464,15 +491,13 @@ body {
 
   .live-dot::before,
   .hero-ambient::before,
-  .hero-ambient::after,
-  .hairline-beam > span,
+  .hero-grid-bg,
   .diagram-flow-line,
   .diagram-audit-flow {
     animation: none !important;
   }
 
-  .live-dot::before,
-  .hairline-beam {
+  .live-dot::before {
     display: none !important;
   }
 
@@ -492,6 +517,10 @@ body {
   .spotlight-card::before,
   .spotlight-card--border::after {
     opacity: 0 !important;
+  }
+
+  .sheen-card::after {
+    display: none !important;
   }
 
   .magnetic {

@@ -9,8 +9,8 @@ const nameLineTwo = nameParts.slice(1).join(" ");
 
 export function Footer() {
   return (
-    <footer className="border-t border-border print:hidden">
-      <div className="mx-auto w-full max-w-6xl px-6 py-12 sm:py-16">
+    <footer className="border-t border-border/60 print:hidden">
+      <div className="mx-auto w-full max-w-5xl px-6 py-12 sm:px-8 sm:py-16">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="display-name text-[clamp(1.75rem,5vw,3rem)] text-foreground">
@@ -62,8 +62,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {copyrightYear} · All rights reserved</p>
+        <div className="mt-10 flex flex-col gap-2 border-t border-border/60 pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p className="tabular-nums">© {copyrightYear} · All rights reserved</p>
           <a
             href={profile.sourceUrl}
             target="_blank"

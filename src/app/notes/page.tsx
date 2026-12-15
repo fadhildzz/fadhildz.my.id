@@ -24,7 +24,7 @@ export default function NotesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto w-full max-w-5xl px-6">
+      <main className="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div className="py-12 sm:py-16">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
             Engineering Notes
@@ -37,7 +37,7 @@ export default function NotesPage() {
             trade-offs, and the fixes that held up.
           </p>
 
-          <ul className="mt-12 divide-y divide-border border-y border-border">
+          <ul className="mt-12 divide-y divide-border/80 border-y border-border/80">
             {engineeringNotes.map((note, index) => (
               <li key={note.slug}>
                 <Link
@@ -45,7 +45,7 @@ export default function NotesPage() {
                   className="group flex items-start justify-between gap-4 py-6"
                 >
                   <span>
-                    <span className="font-mono text-xs text-accent">
+                    <span className="font-mono text-xs tabular-nums text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="mt-2 block text-xl font-semibold tracking-tight text-foreground transition-colors duration-150 group-hover:text-accent">
@@ -54,7 +54,7 @@ export default function NotesPage() {
                     <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-muted">
                       {note.summary}
                     </span>
-                    <span className="mt-3 block font-mono text-xs text-muted">
+                    <span className="mt-3 block font-mono text-xs tabular-nums text-muted">
                       {note.readingTime} · {note.tags.join(" · ")}
                     </span>
                   </span>

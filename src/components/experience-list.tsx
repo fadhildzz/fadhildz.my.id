@@ -16,7 +16,7 @@ export function ExperienceList() {
                   <div className="grid gap-2 md:grid-cols-12 md:gap-6">
                     <div className="md:col-span-4">
                       {item.period ? (
-                        <p className="font-mono text-xs uppercase tracking-wide text-accent">
+                        <p className="font-mono text-xs uppercase tracking-wide tabular-nums text-accent">
                           {item.period}
                         </p>
                       ) : null}

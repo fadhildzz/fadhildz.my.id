@@ -25,7 +25,7 @@ function IeeePreviewVisual({ project }: { project: Project }) {
     <div
       role="img"
       aria-label="Hybrid late fusion miniature: resume text splits into TF-IDF plus XGBoost weighted 0.1 and fine-tuned SBERT plus Ridge weighted 0.9, calibrated and blended into top-k job recommendations — 83.10% test accuracy, 95.57% Hit@3, 136.2 ms per CV."
-      className="flex h-full flex-col justify-between gap-4 bg-surface p-5 transition-transform duration-300 group-hover:scale-[1.02] sm:p-6"
+      className="flex h-full flex-col justify-between gap-4 bg-surface p-5 tabular-nums transition-transform duration-300 group-hover:scale-[1.02] sm:p-6"
     >
       <p className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
         <span>40-model benchmark</span>
@@ -90,7 +90,7 @@ function MetricPreviewVisual({ project }: { project: Project }) {
     <div
       role="img"
       aria-label={`${project.title} — ${project.metrics.join(", ")}`}
-      className="flex h-full flex-col justify-between gap-4 bg-surface p-5 transition-transform duration-300 group-hover:scale-[1.02] sm:p-6"
+      className="flex h-full flex-col justify-between gap-4 bg-surface p-5 tabular-nums transition-transform duration-300 group-hover:scale-[1.02] sm:p-6"
     >
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
         {project.category}

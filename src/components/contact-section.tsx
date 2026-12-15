@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Magnetic } from "./magnetic";
 import { GithubIcon, KaggleIcon, LinkedinIcon } from "./social-icons";
+import { showToast } from "./toast";
 
 const socialLinks = [
   { label: "GitHub", href: profile.github, Icon: GithubIcon },
@@ -28,6 +29,7 @@ export function ContactSection() {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
+      showToast("Email copied to clipboard");
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }

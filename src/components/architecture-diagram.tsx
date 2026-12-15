@@ -28,7 +28,7 @@ function Box({ x, y, width, height, title, lines = [] }: BoxProps) {
         textAnchor="middle"
         fontSize={14}
         fontWeight={600}
-        style={{ fill: "var(--foreground)", fontFamily: "var(--font-geist-sans), sans-serif" }}
+        style={{ fill: "var(--foreground)", fontFamily: "var(--font-geist-sans), sans-serif", fontVariantNumeric: "tabular-nums" }}
       >
         {title}
       </text>
@@ -39,7 +39,7 @@ function Box({ x, y, width, height, title, lines = [] }: BoxProps) {
           y={titleY + 20 + index * 17}
           textAnchor="middle"
           fontSize={11}
-          style={{ fill: "var(--muted)", fontFamily: "var(--font-geist-mono), monospace" }}
+          style={{ fill: "var(--muted)", fontFamily: "var(--font-geist-mono), monospace", fontVariantNumeric: "tabular-nums" }}
         >
           {line}
         </text>
@@ -102,7 +102,7 @@ function AuditBar({ y, children }: { y: number; children: string }) {
         y={y + 27}
         textAnchor="middle"
         fontSize={12}
-        style={{ fill: "var(--muted)", fontFamily: "var(--font-geist-mono), monospace" }}
+        style={{ fill: "var(--muted)", fontFamily: "var(--font-geist-mono), monospace", fontVariantNumeric: "tabular-nums" }}
       >
         {children}
       </text>
@@ -136,7 +136,7 @@ function SleepAiDiagram() {
         y={40}
         textAnchor="middle"
         fontSize={11}
-        style={{ fill: "var(--muted)", fontFamily: "var(--font-geist-mono), monospace" }}
+        style={{ fill: "var(--muted)", fontFamily: "var(--font-geist-mono), monospace", fontVariantNumeric: "tabular-nums" }}
       >
         REQUEST PATH — TYPESCRIPT FRONTEND → PYTHON SERVERLESS INFERENCE
       </text>

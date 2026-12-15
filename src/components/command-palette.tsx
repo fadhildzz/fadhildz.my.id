@@ -29,6 +29,7 @@ import {
   proofHighlights,
 } from "@/data/portfolio";
 import { GithubIcon, KaggleIcon, LinkedinIcon } from "./social-icons";
+import { showToast } from "./toast";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -137,6 +138,7 @@ function CommandPalettePanel({ onClose }: { onClose: () => void }) {
       textarea.remove();
     }
     setEmailCopied(true);
+    showToast("Email copied to clipboard");
     if (copyTimeoutRef.current) {
       clearTimeout(copyTimeoutRef.current);
     }

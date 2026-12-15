@@ -7,7 +7,7 @@ export function FocusSection() {
     <section
       id="focus"
       aria-labelledby="focus-heading"
-      className="scroll-mt-20 border-t border-border py-16 sm:py-20"
+      className="scroll-mt-20 border-t border-border/60 py-16 sm:py-24"
     >
       <h2
         id="focus-heading"

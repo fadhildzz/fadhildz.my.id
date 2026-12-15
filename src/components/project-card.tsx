@@ -4,27 +4,23 @@ import { Fragment } from "react";
 import type { Project } from "@/data/portfolio";
 import { LiveDot } from "./live-dot";
 import { ProjectPreview } from "./project-preview";
+import { SheenCard } from "./sheen-card";
 import { GithubIcon } from "./social-icons";
-import { SpotlightCard } from "./spotlight-card";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <SpotlightCard
-      as="article"
-      borderHighlight
-      className="group rounded-lg border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 sm:p-8"
-    >
+    <SheenCard className="group rounded-lg border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted">
           {project.category}
         </p>
         {project.publication ? (
-          <span className="rounded-full border border-border bg-background px-2.5 py-1 font-mono text-xs text-accent">
+          <span className="rounded-full border border-border bg-background px-2.5 py-1 font-mono text-xs tabular-nums text-accent">
             {project.publication}
           </span>
         ) : null}
         {!project.publication && project.badge ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 font-mono text-xs tabular-nums text-muted">
             {project.badge.toLowerCase().includes("live") ? <LiveDot small /> : null}
             {project.badge}
           </span>
@@ -39,7 +35,10 @@ export function ProjectCard({ project }: { project: Project }) {
           <p className="mt-1 text-sm text-muted">{project.subtitle}</p>
           <p className="mt-4 text-sm leading-relaxed text-muted">{project.summary}</p>
 
-          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Key metrics">
+          <ul
+            className="mt-5 flex flex-wrap gap-2 tabular-nums"
+            aria-label="Key metrics"
+          >
             {project.metrics.map((metric) => (
               <li
                 key={metric}
@@ -51,7 +50,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
 
           <ul
-            className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted"
+            className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tabular-nums text-muted"
             aria-label="Tech stack"
           >
             {project.stack.map((tech, index) => (
@@ -93,7 +92,9 @@ export function ProjectCard({ project }: { project: Project }) {
                 </a>
               ) : null}
               {project.sourceNote ? (
-                <span className="text-sm text-muted">{project.sourceNote}</span>
+                <span className="whitespace-nowrap text-sm text-muted">
+                  {project.sourceNote}
+                </span>
               ) : null}
             </div>
 
@@ -123,6 +124,6 @@ export function ProjectCard({ project }: { project: Project }) {
           />
         </Link>
       </div>
-    </SpotlightCard>
+    </SheenCard>
   );
 }

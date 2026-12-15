@@ -40,7 +40,7 @@ export default function CvPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto w-full max-w-4xl px-6 print:max-w-none print:px-0">
+      <main className="mx-auto w-full max-w-5xl px-6 sm:px-8 print:max-w-none print:px-0">
         <article className="py-12 sm:py-16">
           <Link
             href="/"
@@ -58,7 +58,7 @@ export default function CvPage() {
               {profile.name}
             </h1>
             <p className="mt-2 text-lg text-muted">{profile.role}</p>
-            <p className="mt-4 font-mono text-xs leading-relaxed text-muted">
+            <p className="mt-4 font-mono text-xs leading-relaxed tabular-nums text-muted">
               {profile.location} ·{" "}
               <a
                 href={`mailto:${profile.email}`}
@@ -121,7 +121,7 @@ export default function CvPage() {
           {educationGroup ? (
             <section
               aria-labelledby="cv-education-heading"
-              className="mt-12 border-t border-border pt-8 print:border-black"
+              className="mt-12 border-t border-border/60 pt-8 print:border-black"
             >
               <div id="cv-education-heading">
                 <SectionHeading>Education</SectionHeading>
@@ -132,7 +132,7 @@ export default function CvPage() {
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="text-base font-medium text-foreground">{item.title}</h3>
                       {item.period ? (
-                        <span className="font-mono text-xs uppercase tracking-wide text-accent">
+                        <span className="font-mono text-xs uppercase tracking-wide tabular-nums text-accent">
                           {item.period}
                         </span>
                       ) : null}
@@ -150,7 +150,7 @@ export default function CvPage() {
           {experienceGroup ? (
             <section
               aria-labelledby="cv-experience-heading"
-              className="mt-12 border-t border-border pt-8 print:border-black"
+              className="mt-12 border-t border-border/60 pt-8 print:border-black"
             >
               <div id="cv-experience-heading">
                 <SectionHeading>Experience</SectionHeading>
@@ -161,7 +161,7 @@ export default function CvPage() {
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="text-base font-medium text-foreground">{item.title}</h3>
                       {item.period ? (
-                        <span className="font-mono text-xs uppercase tracking-wide text-accent">
+                        <span className="font-mono text-xs uppercase tracking-wide tabular-nums text-accent">
                           {item.period}
                         </span>
                       ) : null}
@@ -179,7 +179,7 @@ export default function CvPage() {
           {publicationProjects.length > 0 ? (
             <section
               aria-labelledby="cv-publications-heading"
-              className="mt-12 border-t border-border pt-8 print:border-black"
+              className="mt-12 border-t border-border/60 pt-8 print:border-black"
             >
               <div id="cv-publications-heading">
                 <SectionHeading>Publications</SectionHeading>
@@ -190,9 +190,9 @@ export default function CvPage() {
                     <h3 className="text-base font-medium text-foreground">
                       {project.subtitle}
                     </h3>
-                    <p className="mt-1 font-mono text-xs text-accent">{project.publication}</p>
+                    <p className="mt-1 font-mono text-xs tabular-nums text-accent">{project.publication}</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
-                    <p className="mt-2 font-mono text-xs text-muted">
+                    <p className="mt-2 font-mono text-xs tabular-nums text-muted">
                       {project.metrics.join(" · ")}
                     </p>
                   </li>
@@ -203,7 +203,7 @@ export default function CvPage() {
 
           <section
             aria-labelledby="cv-projects-heading"
-            className="mt-12 border-t border-border pt-8 print:border-black"
+            className="mt-12 border-t border-border/60 pt-8 print:border-black"
           >
             <div id="cv-projects-heading">
               <SectionHeading>Selected Projects</SectionHeading>
@@ -232,10 +232,10 @@ export default function CvPage() {
                   </h3>
                   <p className="mt-1 text-sm text-muted">{project.subtitle}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
-                  <p className="mt-2 font-mono text-xs text-muted">
+                  <p className="mt-2 font-mono text-xs tabular-nums text-muted">
                     {project.metrics.join(" · ")}
                   </p>
-                  <p className="mt-1.5 font-mono text-xs text-muted">
+                  <p className="mt-1.5 font-mono text-xs tabular-nums text-muted">
                     {project.stack.join(" · ")}
                   </p>
                 </li>
@@ -245,7 +245,7 @@ export default function CvPage() {
 
           <section
             aria-labelledby="cv-skills-heading"
-            className="mt-12 border-t border-border pt-8 print:border-black"
+            className="mt-12 border-t border-border/60 pt-8 print:border-black"
           >
             <div id="cv-skills-heading">
               <SectionHeading>Core Skills</SectionHeading>

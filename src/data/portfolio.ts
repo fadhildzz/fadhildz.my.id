@@ -266,7 +266,7 @@ export const flagshipProjects: Project[] = [
     image: "/images/projects/tkmedina.png",
     imageAlt:
       "TK Medina Cianjur homepage showing the school hero with the PPDB 2026/2027 introduction and program highlights",
-    sourceNote: "Private repository — production case study",
+    sourceNote: "Private repo",
     problem:
       "TK Medina needed a live school portal with online student admission (PPDB), a large photo gallery, and a staff CMS with strict role separation. Parents submit registrations from public forms, teachers manage content and admissions, and admins control users — all against production data with spam/bot exposure on the public side.",
     architecture: [
