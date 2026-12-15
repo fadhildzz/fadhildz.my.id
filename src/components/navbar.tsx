@@ -36,7 +36,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md print:hidden">
-        <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6">
           <Link
             href="/"
             className="whitespace-nowrap text-sm font-semibold tracking-[-0.025em] text-foreground transition-colors duration-150 hover:text-accent sm:text-[0.9375rem]"
@@ -93,7 +93,7 @@ export function Navbar() {
             aria-label="Mobile"
             className="border-t border-border bg-background md:hidden"
           >
-            <div className="mx-auto flex w-full max-w-5xl flex-col px-6 py-2">
+            <div className="mx-auto flex w-full max-w-6xl flex-col px-6 py-2">
               {navigation.map((link) => (
                 <a
                   key={link.href}

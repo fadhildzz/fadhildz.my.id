@@ -10,7 +10,7 @@ const nameLineTwo = nameParts.slice(1).join(" ");
 export function Footer() {
   return (
     <footer className="border-t border-border print:hidden">
-      <div className="mx-auto w-full max-w-5xl px-6 py-12 sm:py-16">
+      <div className="mx-auto w-full max-w-6xl px-6 py-12 sm:py-16">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="display-name text-[clamp(1.75rem,5vw,3rem)] text-foreground">

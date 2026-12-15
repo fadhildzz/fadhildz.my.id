@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="mx-auto w-full max-w-5xl px-6">
+      <main className="mx-auto w-full max-w-6xl px-6">
         <Hero />
 
         <FocusSection />
@@ -44,33 +44,35 @@ export default function Home() {
           <h3 className="mt-14 text-base font-semibold tracking-tight text-foreground">
             Open-Source Archive
           </h3>
-          <ul className="mt-4 divide-y divide-border border-y border-border">
-            {archiveRepos.map((repo) => (
-              <li key={repo.name}>
-                <a
-                  href={repo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-start justify-between gap-4 py-4 transition-colors duration-200"
-                >
-                  <span>
-                    <span className="block font-mono text-sm text-foreground transition-colors duration-150 group-hover:text-accent">
-                      {repo.name}
+          <Reveal>
+            <ul className="mt-4 divide-y divide-border border-y border-border">
+              {archiveRepos.map((repo) => (
+                <li key={repo.name}>
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start justify-between gap-4 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface/60"
+                  >
+                    <span>
+                      <span className="block font-mono text-sm text-foreground transition-colors duration-200 group-hover:text-accent">
+                        {repo.name}
+                      </span>
+                      <span className="mt-1 block text-sm leading-relaxed text-muted">
+                        {repo.description}
+                      </span>
                     </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-muted">
-                      {repo.description}
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className="mt-0.5 shrink-0 text-muted transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
+                    <ArrowUpRight
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-muted transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </section>
 
         <section
@@ -85,7 +87,9 @@ export default function Home() {
             Experience &amp; Education
           </h2>
           <div className="mt-10">
-            <ExperienceList />
+            <Reveal>
+              <ExperienceList />
+            </Reveal>
           </div>
         </section>
 
@@ -101,7 +105,9 @@ export default function Home() {
             Skills
           </h2>
           <div className="mt-10">
-            <SkillsGrid />
+            <Reveal>
+              <SkillsGrid />
+            </Reveal>
           </div>
         </section>
 
@@ -119,14 +125,14 @@ export default function Home() {
             </h2>
             <Link
               href="/notes"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors duration-150 hover:text-accent"
+              className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors duration-200 hover:text-accent"
             >
               All notes
               <ArrowUpRight
                 size={14}
                 strokeWidth={1.75}
                 aria-hidden="true"
-                className="transition-[transform,color] duration-200"
+                className="transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </Link>
           </div>
@@ -136,10 +142,10 @@ export default function Home() {
                 <Reveal delay={index * 70}>
                   <Link
                     href={`/notes/${note.slug}`}
-                    className="group flex items-start justify-between gap-4 py-5"
+                    className="group flex items-start justify-between gap-4 py-5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface/60"
                   >
                     <span>
-                      <span className="block text-base font-medium text-foreground transition-colors duration-150 group-hover:text-accent">
+                      <span className="block text-base font-medium text-foreground transition-colors duration-200 group-hover:text-accent">
                         {note.title}
                       </span>
                       <span className="mt-1 block max-w-2xl text-sm leading-relaxed text-muted">
@@ -174,7 +180,9 @@ export default function Home() {
             Contact
           </h2>
           <div className="mt-8">
-            <ContactSection />
+            <Reveal>
+              <ContactSection />
+            </Reveal>
           </div>
         </section>
       </main>

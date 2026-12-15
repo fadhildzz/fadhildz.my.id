@@ -59,10 +59,20 @@ function Arrow({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: num
         x2={x2}
         y2={y2}
         strokeWidth={1.25}
-        style={{ stroke: "var(--muted)" }}
+        style={{ stroke: "var(--muted)", opacity: 0.35 }}
+      />
+      <line
+        x1={x1}
+        y1={y1}
+        x2={x2}
+        y2={y2}
+        strokeWidth={1.25}
+        strokeLinecap="round"
+        className="diagram-flow-line"
+        style={{ stroke: "var(--accent)", opacity: 0.65 }}
       />
       <polygon
-        style={{ fill: "var(--muted)" }}
+        style={{ fill: "var(--accent)", opacity: 0.75 }}
         points={[
           `${x2},${y2}`,
           `${x2 - head * Math.cos(angle - 0.42)},${y2 - head * Math.sin(angle - 0.42)}`,
@@ -84,6 +94,7 @@ function AuditBar({ y, children }: { y: number; children: string }) {
         rx={8}
         strokeDasharray="5 4"
         strokeWidth={1.25}
+        className="diagram-audit-flow"
         style={{ fill: "none", stroke: "var(--muted)" }}
       />
       <text

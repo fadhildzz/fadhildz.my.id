@@ -158,7 +158,14 @@ export default function CvPage() {
               <ol className="mt-6 divide-y divide-border print:divide-zinc-300">
                 {experienceGroup.items.map((item) => (
                   <li key={item.title} className="py-5 first:pt-0 last:pb-0">
-                    <h3 className="text-base font-medium text-foreground">{item.title}</h3>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-base font-medium text-foreground">{item.title}</h3>
+                      {item.period ? (
+                        <span className="font-mono text-xs uppercase tracking-wide text-accent">
+                          {item.period}
+                        </span>
+                      ) : null}
+                    </div>
                     <p className="mt-1 text-sm text-muted">{item.organization}</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted">
                       {item.description}

@@ -1,11 +1,12 @@
 import { ArrowLeft, ArrowRight, Check, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { Footer } from "@/components/footer";
-import { GithubIcon } from "@/components/social-icons";
+import { Magnetic } from "@/components/magnetic";
+import { ProjectPreview } from "@/components/project-preview";
+import { GithubIcon, KaggleIcon } from "@/components/social-icons";
 import { Navbar } from "@/components/navbar";
 import { engineeringNotes } from "@/data/notes";
 import { flagshipProjects, profile } from "@/data/portfolio";
@@ -64,6 +65,7 @@ export default async function ProjectPage({
   const next = flagshipProjects[(index + 1) % flagshipProjects.length];
   const metricsColumns =
     project.metrics.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3";
+  const showKaggle = project.slug === "sleepai";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -102,38 +104,44 @@ export default async function ProjectPage({
             {project.summary}
           </p>
 
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={`${project.title} screenshot`}
-              width={1200}
-              height={675}
-              className="mt-10 aspect-video w-full rounded-lg border border-border object-cover object-top"
-            />
-          ) : null}
-
-          {(project.liveUrl || project.repoUrl) && (
+          {(project.liveUrl || project.repoUrl || showKaggle) && (
             <div className="mt-8 flex flex-wrap gap-3">
               {project.liveUrl ? (
-                <a
+                <Magnetic
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity duration-150 hover:opacity-90"
+                  className="btn-sheen group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
                 >
-                  <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <ExternalLink
+                    size={16}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                   Live Demo
-                </a>
+                </Magnetic>
               ) : null}
               {project.repoUrl ? (
                 <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent active:scale-[0.98]"
                 >
                   <GithubIcon className="size-4" />
                   GitHub Repo
+                </a>
+              ) : null}
+              {showKaggle ? (
+                <a
+                  href={profile.kaggle}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent active:scale-[0.98]"
+                >
+                  <KaggleIcon className="size-4" />
+                  Kaggle
                 </a>
               ) : null}
             </div>
@@ -158,6 +166,15 @@ export default async function ProjectPage({
             ))}
           </ul>
 
+          {project.image ? (
+            <div className="mt-8">
+              <ProjectPreview
+                project={project}
+                sizes="(max-width: 1023px) calc(100vw - 3rem), 976px"
+              />
+            </div>
+          ) : null}
+
           <section aria-labelledby="problem-heading" className="mt-14">
             <h2
               id="problem-heading"
@@ -179,13 +196,6 @@ export default async function ProjectPage({
               System Architecture
             </h2>
             <ArchitectureDiagram slug={project.slug} />
-            <ul className="mt-6 divide-y divide-border border-y border-border">
-              {project.architecture.map((item) => (
-                <li key={item} className="py-4 text-sm leading-relaxed text-muted">
-                  {item}
-                </li>
-              ))}
-            </ul>
 
             {project.comparison ? (
               <div className="mt-10">
@@ -336,7 +346,7 @@ export default async function ProjectPage({
                           size={14}
                           strokeWidth={1.75}
                           aria-hidden="true"
-                          className="shrink-0 text-muted transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+                          className="shrink-0 text-muted transition-[transform,color] duration-200 group-hover:translate-x-1 group-hover:text-accent"
                         />
                       </Link>
                     </li>
@@ -373,25 +383,35 @@ export default async function ProjectPage({
           >
             <Link
               href={`/projects/${previous.slug}`}
-              className="group rounded-lg border border-border bg-surface p-5 transition-colors duration-150 hover:border-accent"
+              className="group rounded-lg border border-border bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40"
             >
               <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.15em] text-muted">
-                <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
+                <ArrowLeft
+                  size={14}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:-translate-x-0.5"
+                />
                 Previous project
               </span>
-              <span className="mt-3 block font-medium text-foreground transition-colors duration-150 group-hover:text-accent">
+              <span className="mt-3 block font-medium text-foreground transition-colors duration-200 group-hover:text-accent">
                 {previous.title}
               </span>
             </Link>
             <Link
               href={`/projects/${next.slug}`}
-              className="group rounded-lg border border-border bg-surface p-5 text-right transition-colors duration-150 hover:border-accent sm:justify-self-stretch"
+              className="group rounded-lg border border-border bg-surface p-5 text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 sm:justify-self-stretch"
             >
               <span className="flex items-center justify-end gap-1.5 font-mono text-xs uppercase tracking-[0.15em] text-muted">
                 Next project
-                <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                <ArrowRight
+                  size={14}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
               </span>
-              <span className="mt-3 block font-medium text-foreground transition-colors duration-150 group-hover:text-accent">
+              <span className="mt-3 block font-medium text-foreground transition-colors duration-200 group-hover:text-accent">
                 {next.title}
               </span>
             </Link>

@@ -51,6 +51,7 @@ export interface Project {
   publication?: string;
   badge?: string;
   image?: string;
+  imageAlt?: string;
   sourceNote?: string;
   problem: string;
   architecture: string[];
@@ -152,6 +153,9 @@ export const flagshipProjects: Project[] = [
     liveUrl: "https://sleepai.vercel.app",
     repoUrl: "https://github.com/fadhildzz/sleepai",
     badge: "Live · 2026",
+    image: "/images/projects/sleepai.png",
+    imageAlt:
+      "SleepAI predictor interface showing the hero and the sleep and health profile form beside the prediction result panel",
     problem:
       "A data audit of the 374-row capstone dataset found only 109 unique profiles behind 242 duplicate records. Random train/test splits placed rows from the same profile on both sides, so identity leaked into evaluation and inflated scores. The rebuild therefore had two constraints: evaluation grouped by profile, and inference that runs as a FastAPI function on Vercel Serverless with pure Python + NumPy feature engineering and zero pandas at runtime.",
     architecture: [
@@ -259,6 +263,9 @@ export const flagshipProjects: Project[] = [
     ],
     liveUrl: "https://tkmedinacianjur.sch.id",
     badge: "Production · Live",
+    image: "/images/projects/tkmedina.png",
+    imageAlt:
+      "TK Medina Cianjur homepage showing the school hero with the PPDB 2026/2027 introduction and program highlights",
     sourceNote: "Private repository — production case study",
     problem:
       "TK Medina needed a live school portal with online student admission (PPDB), a large photo gallery, and a staff CMS with strict role separation. Parents submit registrations from public forms, teachers manage content and admissions, and admins control users — all against production data with spam/bot exposure on the public side.",
@@ -407,7 +414,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Full-Stack Web",
     skills: [
-      "Next.js 16",
+      "Next.js 16.5",
       "TypeScript",
       "Tailwind CSS",
       "FastAPI",

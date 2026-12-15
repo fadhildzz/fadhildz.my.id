@@ -9,6 +9,12 @@
   --foreground: #09090b;
   --muted: #52525b;
   --accent: #2563eb;
+  --live: #059669;
+  --ambient-glow-alpha: 6%;
+  --ambient-dot-opacity: 0.28;
+  --hero-spotlight-alpha: 6%;
+  --card-highlight-alpha: 5%;
+  --card-border-alpha: 26%;
 }
 
 .dark {
@@ -18,6 +24,12 @@
   --foreground: #f4f4f5;
   --muted: #a1a1aa;
   --accent: #3b82f6;
+  --live: #10b981;
+  --ambient-glow-alpha: 13%;
+  --ambient-dot-opacity: 0.42;
+  --hero-spotlight-alpha: 12%;
+  --card-highlight-alpha: 9%;
+  --card-border-alpha: 34%;
 }
 
 @theme inline {
@@ -77,6 +89,305 @@ body {
   animation-delay: 280ms;
 }
 
+/* --- Live signal pulse (sonar ring + solid core) --- */
+@keyframes live-sonar {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.live-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  flex: none;
+}
+
+.live-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--live);
+  animation: live-sonar 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  border-radius: 9999px;
+  background: var(--live);
+}
+
+.live-dot-sm {
+  width: 6px;
+  height: 6px;
+}
+
+/* --- Ambient hero backdrop: slow-breathing glow + drifting dot grid --- */
+@keyframes hero-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 6px, 0) scale(1.02);
+  }
+}
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, 8px, 0);
+  }
+}
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-ambient::before {
+  content: "";
+  position: absolute;
+  top: -12%;
+  right: -6%;
+  width: 72%;
+  height: 520px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent) var(--ambient-glow-alpha), transparent),
+    transparent
+  );
+  animation: hero-breathe 16s ease-in-out infinite;
+}
+
+.hero-ambient::after {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 13%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 26px 26px;
+  opacity: var(--ambient-dot-opacity);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 62%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 62%);
+  animation: hero-drift 18s ease-in-out infinite;
+}
+
+/* --- Cursor-reactive spotlight & card highlights ---
+   Position comes from --mx/--my (hero) and --card-x/--card-y (cards),
+   written directly to the DOM once per animation frame. Highlights stay
+   at opacity 0 until a fine-pointer hover sets data-cursor-active, and
+   only fade via opacity transitions, so the ambient animations above
+   keep running on the compositor untouched. */
+.hero-cursor-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    560px circle at var(--mx, 50%) var(--my, 45%),
+    color-mix(in srgb, var(--accent) var(--hero-spotlight-alpha), transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.hero-spotlight[data-cursor-active="true"] .hero-cursor-spotlight {
+  opacity: 1;
+}
+
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--card-x, 50%) var(--card-y, 50%),
+    color-mix(
+      in srgb,
+      var(--accent) var(--card-highlight-alpha),
+      transparent
+    ),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.spotlight-card[data-cursor-active="true"]::before {
+  opacity: 1;
+}
+
+/* Keep card content above the surface highlight without extra wrappers. */
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight-card--border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--card-x, 50%) var(--card-y, 50%),
+    color-mix(in srgb, var(--accent) var(--card-border-alpha), transparent),
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.spotlight-card--border[data-cursor-active="true"]::after {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hero-cursor-spotlight,
+  .spotlight-card::before,
+  .spotlight-card--border::after {
+    display: none;
+  }
+}
+
+/* --- 1px hairline beam sweep --- */
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+  12%,
+  55% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateX(380%);
+    opacity: 0;
+  }
+}
+
+.hairline-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hairline-beam > span {
+  display: block;
+  height: 100%;
+  width: 28%;
+  transform: translateX(-130%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 70%, transparent),
+    transparent
+  );
+  animation: beam-sweep 8s ease-in-out infinite;
+}
+
+/* --- Architecture diagram data-flow --- */
+@keyframes diagram-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.diagram-flow-line {
+  stroke-dasharray: 3 6;
+  animation: diagram-flow 1.5s linear infinite;
+}
+
+.diagram-audit-flow {
+  animation: diagram-flow 9s linear infinite;
+}
+
+/* --- Magnetic primary CTAs ---
+   Transform and its transition are driven inline by the Magnetic
+   component (short follow while hovered, spring back on leave). */
+.magnetic {
+  will-change: transform;
+}
+
+/* --- Primary CTA sheen sweep on hover --- */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 650ms ease;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(130%);
+}
+
+/* --- Scroll reveal (visible by default; armed hidden only below viewport) --- */
+.reveal {
+  transition:
+    opacity 350ms ease-out,
+    transform 350ms ease-out;
+}
+
+.reveal[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
 @layer components {
   .display-name {
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
@@ -120,6 +431,22 @@ body {
     text-shadow: none !important;
   }
 
+  .hero-ambient,
+  .hero-cursor-spotlight,
+  .hairline-beam,
+  .diagram-flow-line {
+    display: none !important;
+  }
+
+  .spotlight-card::before,
+  .spotlight-card--border::after {
+    display: none !important;
+  }
+
+  .live-dot::before {
+    display: none !important;
+  }
+
   a {
     color: #09090b !important;
     text-decoration: none !important;
@@ -133,6 +460,42 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .live-dot::before,
+  .hero-ambient::before,
+  .hero-ambient::after,
+  .hairline-beam > span,
+  .diagram-flow-line,
+  .diagram-audit-flow {
+    animation: none !important;
+  }
+
+  .live-dot::before,
+  .hairline-beam {
+    display: none !important;
+  }
+
+  .diagram-flow-line {
+    opacity: 0 !important;
+  }
+
+  .reveal[data-visible="false"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-cursor-spotlight {
+    display: none !important;
+  }
+
+  .spotlight-card::before,
+  .spotlight-card--border::after {
+    opacity: 0 !important;
+  }
+
+  .magnetic {
+    transform: none !important;
   }
 
   *,
